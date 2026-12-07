@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>和田雅成 OFFICIAL SITE 代注册信息收集表</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --primary: #111827;
+      --primary-hover: #374151;
+      --accent: #b91c1c;
+      --accent-soft: #fef2f2;
+      --success: #065f46;
+      --success-bg: #ecfdf5;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Hiragino Kaku Gothic ProN", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .header-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      margin-bottom: 16px;
+      border-top: 4px solid var(--primary);
+    }
+
+    .header-card h1 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .plan-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f3f4f6;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .plan-price {
+      color: var(--accent);
+    }
+
+    .notice {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .step {
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f3f4f6;
+    }
+
+    .step.active {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .form-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .jp-sub {
+      font-weight: 400;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .badge-req {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .badge-opt {
+      background: #e5e7eb;
+      color: #374151;
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background-color: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .error-msg {
+      font-size: 0.82rem;
+      color: var(--accent);
+      margin-top: 4px;
+      display: none;
+    }
+
+    .field.has-error input,
+    .field.has-error textarea {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .field.has-error .error-msg {
+      display: block;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .radio-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      user-select: none;
+    }
+
+    .radio-option:has(input:checked) {
+      border-color: var(--primary);
+      background: #f9fafb;
+      font-weight: 600;
+    }
+
+    .address-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .address-zip-row {
+      max-width: 240px;
+    }
+
+    .address-row-3 {
+      display: grid;
+      grid-template-columns: 150px 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .address-zip-row {
+        max-width: 100%;
+      }
+      .address-row-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    details.terms-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      background: #fafafa;
+    }
+
+    details.terms-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .terms-content {
+      max-height: 220px;
+      overflow-y: auto;
+      font-size: 0.8rem;
+      color: #4b5563;
+      margin-top: 10px;
+      padding-right: 6px;
+      white-space: pre-wrap;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .checkbox-label input {
+      margin-top: 4px;
+      width: 16px;
+      height: 16px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #d1d5db;
+    }
+
+    .btn-inline {
+      background: #f3f4f6;
+      color: #1f2937;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 6px;
+      margin-left: auto;
+    }
+
+    .btn-inline:hover {
+      background: #e5e7eb;
+    }
+
+    .output-card {
+      display: none;
+      margin-top: 20px;
+      background: var(--success-bg);
+      border: 1px solid #a7f3d0;
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .output-card.visible {
+      display: block;
+    }
+
+    .output-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--success);
+    }
+
+    .output-pre {
+      background: #fff;
+      border: 1px solid #d1fae5;
+      border-radius: 8px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin: 10px 0 14px;
+    }
+
+    .copy-status {
+      font-size: 0.85rem;
+      color: var(--success);
+      font-weight: 600;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-card">
+      <div class="plan-badge">
+        <span>和田雅成 OFFICIAL SITE</span>
+        <span class="plan-price">基本プラン 550円/月</span>
+      </div>
+      <h1>Fanclub 代注册信息收集表</h1>
+      <p class="notice">
+        请按以下要求填写注册所需信息。提交后将自动校验格式并生成汇总文本，方便直接发送给代注册人员。
+        <br />
+        <strong>提示：</strong>注册过程中官网会向您的邮箱发送<strong>认证码（認証コード）</strong>，请保持邮箱可正常收信。
+      </p>
+      <div class="steps">
+        <span class="step">1. プラン選択</span>
+        <span class="step active">2. 登録情報入力</span>
+        <span class="step">3. 入力内容確認</span>
+        <span class="step">4. 認証コードの確認</span>
+        <span class="step">5. お支払い</span>
+        <span class="step">6. 完了</span>
+      </div>
+    </div>
+
+    <form id="registForm" class="form-card" novalidate>
+      <!-- 1. 邮箱 -->
+      <div class="field" data-field="email">
+        <label class="field-label" for="email">
+          <span class="badge-req">必填</span>
+          <span>电子邮箱</span>
+          <span class="jp-sub">メールアドレス</span>
+        </label>
+        <input type="email" id="email" name="email" placeholder="example@gmail.com" autocomplete="email" required />
+        <div class="hint">请使用半角英数字输入（建议 Gmail / Outlook 等海外常用邮箱，用于接收验证码及重要通知）。</div>
+        <div class="error-msg" id="err-email">请输入有效的半角电子邮箱地址。</div>
+      </div>
+
+      <!-- 2. 出生年月日 -->
+      <div class="field" data-field="birthday">
+        <label class="field-label" for="birthday">
+          <span class="badge-req">必填</span>
+          <span>出生年月日</span>
+          <span class="jp-sub">生年月日</span>
+        </label>
+        <input type="date" id="birthday" name="birthday" required />
+        <div class="hint">※ 密码遗失等本人身份确认时需要使用，请务必准确填写并牢记。</div>
+        <div class="error-msg" id="err-birthday">请选择出生年月日。</div>
+      </div>
+
+      <!-- 3. 性别 -->
+      <div class="field" data-field="gender">
+        <div class="field-label">
+          <span class="badge-req">必填</span>
+          <span>性别</span>
+          <span class="jp-sub">性別</span>
+        </div>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="gender" value="男性" required />
+            <span>男性</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="gender" value="女性" required />
+            <span>女性</span>
+          </label>
+        </div>
+        <div class="error-msg" id="err-gender">请选择性别。</div>
+      </div>
+
+      <!-- 4. 是否接收通知 -->
+      <div class="field" data-field="newsletter">
+        <div class="field-label">
+          <span class="badge-opt">选填/默认接收</span>
+          <span>接收官网通知邮件</span>
+          <span class="jp-sub">当サイトからのお知らせを受け取る</span>
+        </div>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="newsletter" value="受け取る" checked />
+            <span>接收 (受け取る)</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="newsletter" value="受け取らない" />
+            <span>不接收 (受け取らない)</span>
+          </label>
+        </div>
+        <div class="hint">※ 即使选择不接收，购买完成等重要通知邮件仍会发送。</div>
+      </div>
+
+      <!-- 5. 昵称 -->
+      <div class="field" data-field="nickname">
+        <label class="field-label" for="nickname">
+          <span class="badge-req">必填</span>
+          <span>昵称</span>
+          <span class="jp-sub">ニックネーム</span>
+        </label>
+        <input type="text" id="nickname" name="nickname" placeholder="请输入会员昵称" required />
+        <div class="error-msg" id="err-nickname">请填写昵称。</div>
+      </div>
+
+      <!-- 6. 姓名 -->
+      <div class="field" data-field="fullname">
+        <label class="field-label" for="fullname">
+          <span class="badge-req">必填</span>
+          <span>姓名</span>
+          <span class="jp-sub">姓名</span>
+        </label>
+        <input type="text" id="fullname" name="fullname" placeholder="例：山田 太郎 / 或收件人姓名" required />
+        <div class="hint">建议填写日语汉字或与您转运/收件人一致的姓名。</div>
+        <div class="error-msg" id="err-fullname">请填写姓名。</div>
+      </div>
+
+      <!-- 7. 住所（与官网 5 个输入框一致） -->
+      <div class="field" data-field="address">
+        <div class="field-label">
+          <span class="badge-req">必填</span>
+          <span>日本地址与邮编</span>
+          <span class="jp-sub">住所</span>
+          <button type="button" id="randomAddressBtn" class="btn-inline">🎲 随机生成北海道地址</button>
+        </div>
+        <div class="address-stack">
+          <div class="address-zip-row">
+            <input type="text" id="zipcode" name="zipcode" inputmode="numeric" maxlength="7" placeholder="郵便番号を入力 (7位半角数字)" required />
+          </div>
+          <div class="address-row-3">
+            <div>
+              <select id="prefecture" name="prefecture" required>
+                <option value="北海道" selected>北海道</option>
+                <option value="青森県">青森県</option>
+                <option value="岩手県">岩手県</option>
+                <option value="宮城県">宮城県</option>
+                <option value="秋田県">秋田県</option>
+                <option value="山形県">山形県</option>
+                <option value="福島県">福島県</option>
+                <option value="茨城県">茨城県</option>
+                <option value="栃木県">栃木県</option>
+                <option value="群馬県">群馬県</option>
+                <option value="埼玉県">埼玉県</option>
+                <option value="千葉県">千葉県</option>
+                <option value="東京都">東京都</option>
+                <option value="神奈川県">神奈川県</option>
+                <option value="新潟県">新潟県</option>
+                <option value="富山県">富山県</option>
+                <option value="石川県">石川県</option>
+                <option value="福井県">福井県</option>
+                <option value="山梨県">山梨県</option>
+                <option value="長野県">長野県</option>
+                <option value="岐阜県">岐阜県</option>
+                <option value="静岡県">静岡県</option>
+                <option value="愛知県">愛知県</option>
+                <option value="三重県">三重県</option>
+                <option value="滋賀県">滋賀県</option>
+                <option value="京都府">京都府</option>
+                <option value="大阪府">大阪府</option>
+                <option value="兵庫県">兵庫県</option>
+                <option value="奈良県">奈良県</option>
+                <option value="和歌山県">和歌山県</option>
+                <option value="鳥取県">鳥取県</option>
+                <option value="島根県">島根県</option>
+                <option value="岡山県">岡山県</option>
+                <option value="広島県">広島県</option>
+                <option value="山口県">山口県</option>
+                <option value="徳島県">徳島県</option>
+                <option value="香川県">香川県</option>
+                <option value="愛媛県">愛媛県</option>
+                <option value="高知県">高知県</option>
+                <option value="福岡県">福岡県</option>
+                <option value="佐賀県">佐賀県</option>
+                <option value="長崎県">長崎県</option>
+                <option value="熊本県">熊本県</option>
+                <option value="大分県">大分県</option>
+                <option value="宮崎県">宮崎県</option>
+                <option value="鹿児島県">鹿児島県</option>
+                <option value="沖縄県">沖縄県</option>
+              </select>
+            </div>
+            <div>
+              <input type="text" id="city" name="city" placeholder="市区町村を入力" required />
+            </div>
+            <div>
+              <input type="text" id="street" name="street" placeholder="番地を入力" required />
+            </div>
+          </div>
+          <div>
+            <input type="text" id="building" name="building" placeholder="ビル名・階層・部屋番号を入力（选填）" />
+          </div>
+        </div>
+        <div class="hint">邮政编码请使用<strong>半角数字且不要加连字符（-）</strong>，例如 <code>0600005</code>。如无日本地址，可点击右上角「随机生成北海道地址」。</div>
+        <div class="error-msg" id="err-address">请填写 7 位半角数字邮编（不含连字符）、都道府県、市区町村及番地。</div>
+      </div>
+
+      <!-- 8. 电话号码 -->
+      <div class="field" data-field="phone">
+        <div class="field-label">
+          <span class="badge-req">必填</span>
+          <label for="phone" style="cursor: pointer;">日本电话号码</label>
+          <span class="jp-sub">電話番号</span>
+          <button type="button" id="randomPhoneBtn" class="btn-inline">🎲 随机生成日本手机号</button>
+        </div>
+        <input type="tel" id="phone" name="phone" inputmode="numeric" placeholder="例：09012345678（半角数字，无连字符）" required />
+        <div class="hint">请使用<strong>半角数字且不要加连字符（-）</strong>，例如 <code>09012345678</code> 或 <code>0312345678</code>。如无日本号码，可点击右上角「随机生成日本手机号」。</div>
+        <div class="error-msg" id="err-phone">请输入有效的半角数字电话号码（10~11位，不含连字符）。</div>
+      </div>
+
+      <!-- 9. 利用规约同意 -->
+      <div class="field" data-field="agree">
+        <details class="terms-box">
+          <summary>点击展开查看《和田雅成 OFFICIAL SITE 利用規約》（株式会社マチエミ）</summary>
+          <div class="terms-content">株式会社マチエミ（以下、「弊社」といいます。）が運営するサービス、和田雅成 OFFICIAL SITE （以下、「本サービス」といいます。）は、以下の「利用規約」（以下、「本規約」といいます。）を承諾した利用者にのみ提供するサービスであり、利用者は、あらかじめ本規約に同意のうえ、本サービスを利用するものとします。
+
+第１章 総則
+第1条（用語の定義）：本サイト（https://wadamasanari.com/）、商品、コンテンツデータ、利用者、利用契約、個人情報、メールサービス。
+第2条（本規約の変更の手続き）
+第2章 商品販売サービス（第3条〜第11条：会員サービスの利用、商品購入、代金、配送、支払方法、返品交換、メールサービス等）
+第3章 一般条項（第12条〜第30条：権利の帰属、禁止事項、非保証及び免責、利用制限、個人情報の取扱い、合意管轄裁判所は東京簡易裁判所又は東京地方裁判所、準拠法は日本法、2024年04月01日 制定・施行）。
+
+完整条款请以官网页面为准：https://wadamasanari.com/rules</div>
+        </details>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="agree" name="agree" required />
+          <span>我已阅读并同意上述《利用規約》（利用規約に同意する）</span>
+        </label>
+        <div class="error-msg" id="err-agree">请勾选同意《利用規約》后再继续。</div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary">校验并生成代注册信息</button>
+        <button type="button" id="resetBtn" class="btn-secondary">清空重填</button>
+      </div>
+    </form>
+
+    <div id="outputCard" class="output-card">
+      <h2>✅ 信息校验通过，请复制以下内容发送给代注册人员：</h2>
+      <div id="outputText" class="output-pre"></div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <button type="button" id="copyBtn" class="btn-primary" style="flex: 0 0 auto;">一键复制全部信息</button>
+        <button type="button" id="downloadBtn" class="btn-secondary">下载为 TXT</button>
+        <span id="copyStatus" class="copy-status"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('registForm');
+    const outputCard = document.getElementById('outputCard');
+    const outputText = document.getElementById('outputText');
+    const copyBtn = document.getElementById('copyBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const copyStatus = document.getElementById('copyStatus');
+    const randomAddressBtn = document.getElementById('randomAddressBtn');
+    const randomPhoneBtn = document.getElementById('randomPhoneBtn');
+
+    // 仅生成北海道真实邮编与对应市区町村，方便官网直接保留第一个选项「北海道」
+    const hokkaidoAddressPool = [
+      { zip: '0600005', city: '札幌市中央区北五条西' },
+      { zip: '0600062', city: '札幌市中央区南二条西' },
+      { zip: '0010015', city: '札幌市北区北十五条西' },
+      { zip: '0640806', city: '札幌市中央区南六条西' },
+      { zip: '0400063', city: '函館市若松町' },
+      { zip: '0700031', city: '旭川市一条通' },
+      { zip: '0470032', city: '小樽市稲穂' }
+    ];
+    const jpBuildings = [
+      'サンライズハイツ',
+      'メゾン桜',
+      'パークサイドレジデンス',
+      'グランドコート',
+      'ベルメゾン',
+      'グリーンヒルズ'
+    ];
+
+    randomAddressBtn.addEventListener('click', () => {
+      const pick = hokkaidoAddressPool[Math.floor(Math.random() * hokkaidoAddressPool.length)];
+      const chome = Math.floor(Math.random() * 6) + 1;
+      const ban = Math.floor(Math.random() * 20) + 1;
+      const go = Math.floor(Math.random() * 15) + 1;
+      const bldg = jpBuildings[Math.floor(Math.random() * jpBuildings.length)];
+      const floor = Math.floor(Math.random() * 6) + 1;
+      const room = `${floor}0${Math.floor(Math.random() * 8) + 1}`;
+
+      document.getElementById('zipcode').value = pick.zip;
+      document.getElementById('prefecture').value = '北海道';
+      document.getElementById('city').value = pick.city;
+      document.getElementById('street').value = `${chome}-${ban}-${go}`;
+      document.getElementById('building').value = `${bldg} ${floor}階 ${room}号室`;
+      setError('address', false);
+    });
+
+    randomPhoneBtn.addEventListener('click', () => {
+      const prefixes = ['090', '080', '070'];
+      const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+      const body = String(Math.floor(10000000 + Math.random() * 90000000));
+      document.getElementById('phone').value = `${prefix}${body}`;
+      setError('phone', false);
+    });
+
+    // 自动去除邮编和电话中的连字符与空格，并转换全角数字为半角
+    function toHalfWidthDigits(str) {
+      return str
+        .replace(/[０-９]/g, (s) => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+        .replace(/[-－ー\s]/g, '');
+    }
+
+    document.getElementById('zipcode').addEventListener('input', (e) => {
+      e.target.value = toHalfWidthDigits(e.target.value).replace(/\D/g, '').slice(0, 7);
+    });
+
+    document.getElementById('phone').addEventListener('input', (e) => {
+      e.target.value = toHalfWidthDigits(e.target.value).replace(/\D/g, '').slice(0, 11);
+    });
+
+    function setError(fieldName, hasError) {
+      const el = document.querySelector(`[data-field="${fieldName}"]`);
+      if (el) el.classList.toggle('has-error', hasError);
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      copyStatus.textContent = '';
+
+      const email = document.getElementById('email').value.trim();
+      const birthday = document.getElementById('birthday').value;
+      const genderEl = form.querySelector('input[name="gender"]:checked');
+      const newsletterEl = form.querySelector('input[name="newsletter"]:checked');
+      const nickname = document.getElementById('nickname').value.trim();
+      const fullname = document.getElementById('fullname').value.trim();
+      const zipcode = toHalfWidthDigits(document.getElementById('zipcode').value.trim());
+      const prefecture = document.getElementById('prefecture').value;
+      const city = document.getElementById('city').value.trim();
+      const street = document.getElementById('street').value.trim();
+      const building = document.getElementById('building').value.trim();
+      const phone = toHalfWidthDigits(document.getElementById('phone').value.trim());
+      const agree = document.getElementById('agree').checked;
+
+      // 校验规则与官网一致
+      const emailValid = /^[\x21-\x7E]+@[\x21-\x7E]+\.[\x21-\x7E]+$/.test(email);
+      const birthdayValid = Boolean(birthday);
+      const genderValid = Boolean(genderEl);
+      const nicknameValid = nickname.length > 0;
+      const fullnameValid = fullname.length > 0;
+      const addressValid = /^\d{7}$/.test(zipcode) && prefecture.length > 0 && city.length > 0 && street.length > 0;
+      const phoneValid = /^\d{10,11}$/.test(phone);
+      const agreeValid = agree;
+
+      setError('email', !emailValid);
+      setError('birthday', !birthdayValid);
+      setError('gender', !genderValid);
+      setError('nickname', !nicknameValid);
+      setError('fullname', !fullnameValid);
+      setError('address', !addressValid);
+      setError('phone', !phoneValid);
+      setError('agree', !agreeValid);
+
+      if (
+        !emailValid ||
+        !birthdayValid ||
+        !genderValid ||
+        !nicknameValid ||
+        !fullnameValid ||
+        !addressValid ||
+        !phoneValid ||
+        !agreeValid
+      ) {
+        outputCard.classList.remove('visible');
+        const firstErr = document.querySelector('.field.has-error');
+        if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const summary = [
+        '【和田雅成 OFFICIAL SITE 代注册信息（基本プラン 550円/月）】',
+        `1. 邮箱 (メールアドレス): ${email}`,
+        `2. 出生年月日 (生年月日): ${birthday}`,
+        `3. 性别 (性別): ${genderEl.value}`,
+        `4. 官网通知邮件 (お知らせ): ${newsletterEl ? newsletterEl.value : '受け取る'}`,
+        `5. 昵称 (ニックネーム): ${nickname}`,
+        `6. 姓名 (姓名): ${fullname}`,
+        `7. 邮编 (郵便番号): ${zipcode}`,
+        `8. 地址 (住所):`,
+        `   - 都道府県: ${prefecture}`,
+        `   - 市区町村: ${city}`,
+        `   - 番地: ${street}`,
+        `   - ビル名・階層・部屋番号: ${building || '（无）'}`,
+        `9. 电话 (電話番号): ${phone}`,
+        `10. 利用規約同意: 已同意 (同意する)`
+      ].join('\n');
+
+      outputText.textContent = summary;
+      outputCard.classList.add('visible');
+      outputCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(outputText.textContent);
+        copyStatus.textContent = '已复制到剪贴板！';
+      } catch {
+        copyStatus.textContent = '自动复制失败，请手动选中文本复制。';
+      }
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      const blob = new Blob([outputText.textContent], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'wadamasanari_fc_regist_info.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      document.querySelectorAll('.field').forEach((el) => el.classList.remove('has-error'));
+      outputCard.classList.remove('visible');
+      copyStatus.textContent = '';
+    });
+  </script>
+</body>
+</html>
