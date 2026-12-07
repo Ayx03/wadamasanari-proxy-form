@@ -165,6 +165,12 @@
       box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
     }
 
+    input:disabled {
+      background: #f3f4f6;
+      color: #9ca3af;
+      cursor: not-allowed;
+    }
+
     .hint {
       font-size: 0.8rem;
       color: var(--muted);
@@ -178,7 +184,8 @@
       display: none;
     }
 
-    .field.has-error input,
+    .field.has-error input:not(:disabled),
+    .field.has-error select,
     .field.has-error textarea {
       border-color: var(--accent);
       background: var(--accent-soft);
@@ -186,6 +193,28 @@
 
     .field.has-error .error-msg {
       display: block;
+    }
+
+    .radio-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .custom-pw-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-left: 24px;
+    }
+
+    @media (max-width: 560px) {
+      .custom-pw-wrap {
+        margin-left: 0;
+        flex-direction: column;
+        align-items: stretch;
+      }
     }
 
     .radio-group {
@@ -572,7 +601,32 @@
         <div class="error-msg" id="err-phone">请输入有效的半角数字电话号码（10~11位，不含连字符）。</div>
       </div>
 
-      <!-- 9. 利用规约同意 -->
+      <!-- 9. 密码 -->
+      <div class="field" data-field="password">
+        <div class="field-label">
+          <span class="badge-req">必填</span>
+          <span>密码</span>
+          <span class="jp-sub">パスワード（半角英数記号 8〜32 字）</span>
+        </div>
+        <div class="radio-stack">
+          <label class="radio-option">
+            <input type="radio" name="pwMode" value="auto" checked />
+            <span>由我们随机生成符合规则的密码并发送给您</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="pwMode" value="custom" />
+            <span>其他（自行指定密码）</span>
+          </label>
+          <div class="custom-pw-wrap">
+            <input type="text" id="customPassword" name="customPassword" placeholder="请输入 8〜32 位半角字母/数字/符号" disabled />
+            <button type="button" id="genPwBtn" class="btn-inline" style="margin-left: 0; padding: 8px 12px;" disabled>🎲 生成示例密码</button>
+          </div>
+        </div>
+        <div class="hint">请使用半角字母、数字或符号（8–32 位，不能包含空格或全角字符）。</div>
+        <div class="error-msg" id="err-password">请输入 8〜32 位半角字母、数字或符号（不能包含空格或全角字符）。</div>
+      </div>
+
+      <!-- 10. 利用规约同意 -->
       <div class="field" data-field="agree">
         <details class="terms-box">
           <summary>点击展开查看《和田雅成 OFFICIAL SITE 利用規約》（株式会社マチエミ）</summary>
@@ -621,6 +675,8 @@
     const copyStatus = document.getElementById('copyStatus');
     const randomAddressBtn = document.getElementById('randomAddressBtn');
     const randomPhoneBtn = document.getElementById('randomPhoneBtn');
+    const customPasswordInput = document.getElementById('customPassword');
+    const genPwBtn = document.getElementById('genPwBtn');
 
     // 仅生成北海道真实邮编与对应市区町村，方便官网直接保留第一个选项「北海道」
     const hokkaidoAddressPool = [
@@ -666,6 +722,30 @@
       setError('phone', false);
     });
 
+    form.querySelectorAll('input[name="pwMode"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        const isCustom = form.querySelector('input[name="pwMode"]:checked').value === 'custom';
+        customPasswordInput.disabled = !isCustom;
+        genPwBtn.disabled = !isCustom;
+        if (!isCustom) {
+          customPasswordInput.value = '';
+          setError('password', false);
+        } else {
+          customPasswordInput.focus();
+        }
+      });
+    });
+
+    genPwBtn.addEventListener('click', () => {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*_+-=';
+      let pw = '';
+      for (let i = 0; i < 14; i++) {
+        pw += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      customPasswordInput.value = pw;
+      setError('password', false);
+    });
+
     // 自动去除邮编和电话中的连字符与空格，并转换全角数字为半角
     function toHalfWidthDigits(str) {
       return str
@@ -702,6 +782,8 @@
       const street = document.getElementById('street').value.trim();
       const building = document.getElementById('building').value.trim();
       const phone = toHalfWidthDigits(document.getElementById('phone').value.trim());
+      const pwMode = form.querySelector('input[name="pwMode"]:checked').value;
+      const customPw = customPasswordInput.value;
       const agree = document.getElementById('agree').checked;
 
       // 校验规则与官网一致
@@ -712,6 +794,7 @@
       const fullnameValid = fullname.length > 0;
       const addressValid = /^\d{7}$/.test(zipcode) && prefecture.length > 0 && city.length > 0 && street.length > 0;
       const phoneValid = /^\d{10,11}$/.test(phone);
+      const pwValid = pwMode === 'auto' || /^[\x21-\x7E]{8,32}$/.test(customPw);
       const agreeValid = agree;
 
       setError('email', !emailValid);
@@ -721,6 +804,7 @@
       setError('fullname', !fullnameValid);
       setError('address', !addressValid);
       setError('phone', !phoneValid);
+      setError('password', !pwValid);
       setError('agree', !agreeValid);
 
       if (
@@ -731,6 +815,7 @@
         !fullnameValid ||
         !addressValid ||
         !phoneValid ||
+        !pwValid ||
         !agreeValid
       ) {
         outputCard.classList.remove('visible');
@@ -738,6 +823,11 @@
         if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
       }
+
+      const pwText =
+        pwMode === 'auto'
+          ? '由代注册随机生成符合规则的密码并发送'
+          : customPw;
 
       const summary = [
         '【和田雅成 OFFICIAL SITE 代注册信息（基本プラン 550円/月）】',
@@ -754,7 +844,8 @@
         `   - 番地: ${street}`,
         `   - ビル名・階層・部屋番号: ${building || '（无）'}`,
         `9. 电话 (電話番号): ${phone}`,
-        `10. 利用規約同意: 已同意 (同意する)`
+        `10. 密码 (パスワード): ${pwText}`,
+        `11. 利用規約同意: 已同意 (同意する)`
       ].join('\n');
 
       outputText.textContent = summary;
@@ -783,6 +874,8 @@
 
     resetBtn.addEventListener('click', () => {
       form.reset();
+      customPasswordInput.disabled = true;
+      genPwBtn.disabled = true;
       document.querySelectorAll('.field').forEach((el) => el.classList.remove('has-error'));
       outputCard.classList.remove('visible');
       copyStatus.textContent = '';
